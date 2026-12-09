@@ -1,0 +1,11 @@
+# Java / Maven
+danmaku-server/target/
+
+# Node / Vite
+danmaku-web/node_modules/
+danmaku-web/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml

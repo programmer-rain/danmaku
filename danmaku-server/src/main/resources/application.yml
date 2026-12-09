@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: danmaku-server
+
+danmaku:
+  gateway:
+    port: 8899            # Netty WebSocket 网关端口
+    path: /danmaku        # 握手路径：ws://localhost:8899/danmaku
+    reader-idle-seconds: 30
+  rooms:
+    - room-id: 1001
+      name: "演唱会现场（热门大房间）"
+    - room-id: 1002
+      name: "游戏直播（中房间）"
+    - room-id: 1003
+      name: "自习室（小房间）"
+  aggregator:
+    ring-size: 8192       # 环形缓冲容量（2 的幂）
+    flush-interval-ms: 10 # 上行批量 flush 间隔
+  downstream:
+    flush-window-ms: 30      # 下行聚合窗口：30ms 内弹幕合并成 1 次 write
+    max-batch-per-flush: 64
+    channel-queue-capacity: 256
+    max-per-room-window: 200
+  rate-limit:
+    user-max-per-window: 5   # 单用户 10 秒最多 5 条
+    user-window-ms: 10000
+    room-tokens-per-second: 2000
+    room-bucket-capacity: 4000
+  load-gen:
+    default-interval-ms: 500
+    max-robots: 2000
+
+logging:
+  level:
+    com.rain.danmaku: INFO

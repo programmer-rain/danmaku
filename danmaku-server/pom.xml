@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      直播弹幕系统教学 Demo —— 服务端
+      所有依赖均为开源协议：
+        - Spring Boot      (Apache-2.0)
+        - Netty            (Apache-2.0)
+        - JCTools 无锁队列  (Apache-2.0)
+        - Jackson          (Apache-2.0)
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.rain</groupId>
+    <artifactId>danmaku-server</artifactId>
+    <version>1.0.0</version>
+    <name>danmaku-server</name>
+    <description>百万并发直播弹幕系统教学演示服务端</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <jctools.version>4.0.5</jctools.version>
+    </properties>
+
+    <dependencies>
+        <!-- Web：仅提供 REST 管理/拉取接口，长连接走内置 Netty 网关 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Netty：WebSocket 网关（接入层），版本由 Spring Boot BOM 统一管理 -->
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-all</artifactId>
+        </dependency>
+
+        <!-- JCTools：MPSC 无锁队列，用于每连接下行缓冲（Apache-2.0） -->
+        <dependency>
+            <groupId>org.jctools</groupId>
+            <artifactId>jctools-core</artifactId>
+            <version>${jctools.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

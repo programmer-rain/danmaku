@@ -1,0 +1,23 @@
+{
+  "name": "danmaku-web",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "百万并发直播弹幕系统教学演示前端（Vue3 + TypeScript）",
+  "license": "Apache-2.0",
+  "author": "Rain的Java大神之路",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10"
+  }
+}
